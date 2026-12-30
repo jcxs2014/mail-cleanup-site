@@ -1,6 +1,6 @@
-# infn-mail-cleanup-site
+# mail-cleanup-site
 
-`infn_mail_cleanup` 的 OAuth 品牌页面公开站点（GitHub Pages）。
+`Mail Cleanup` 的 OAuth 品牌页面公开站点（GitHub Pages）。
 
 - `index.html`：应用首页（OAuth Branding 的「应用首页」）
 - `privacy.html`：隐私权政策（OAuth Branding 的「隐私权政策链接」）

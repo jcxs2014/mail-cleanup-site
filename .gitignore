@@ -1,0 +1,83 @@
+# ===== 本仓库根只放根级文档；子项目各建独立仓库 =====
+# 子项目各自 git init 后，在此加一行 /子项目名/
+# 维护：基底部分取自 agent-standards/git-rules.md「.gitignore 基底模板」（截至 2026-12-23 快照），
+# 另加 7 项运行时实测补充、同步遗留、同步根元数据；基底更新时按 README「配套文件」对照同步
+
+# ===== Agent 运行时目录：含记忆 / 会话 / 插件缓存，绝不提交 =====
+# 来源：agent-standards/git-rules.md 基底（7 项）+ workspace-standards 实测补充（7 项）
+# 全列；当前用不到的项为空配置，无副作用，保留可防误提交
+/.workbuddy/
+/.hermes/
+/.cortexkit/
+/.opencode/
+/.zcode/
+/.commandcode/
+/.dsh/
+/.codebuddy/
+/.codeartsdoer/
+/.qodercn/
+/.arts/
+/.sessions/
+/.codegraph/
+/.qoder/
+# 用其他 agent（如 .codex/、.claude/）时在此追加
+
+# ===== 缓存 / 产物 =====
+# dist/ 与 build/ 为通用构建输出；.build/ 为单项目交付物（详见 subdir-rules）
+__pycache__/
+*.py[cod]
+# 测试 / 类型检查 / lint 缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+node_modules/
+# Python 虚拟环境
+.venv/
+.venvs/
+venv/
+dist/
+build/
+.build/
+*.log
+*.tmp
+*.bak
+*.db
+# SQLite 家族：含 WAL/SHM 边车文件
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# ===== 运行产物：留在项目内，根目录不写不跟踪 =====
+/output/
+
+# ===== 同步遗留（Syncthing / 文件同步冲突件） =====
+*sync-conflict*
+.sync.ffs_db
+
+# ===== 同步根元数据：每机本地，不入库 =====
+# .stignore 每机一份（自忽略、不参与同步）；.stfolder / .stversions 为同步根状态与历史
+.stignore
+.stfolder/
+.stversions/
+
+# ===== 机密（绝对禁止入库，详见 agent-standards/secrets.md）=====
+*.env
+.env.*
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+.netrc
+credentials.json
+studio_cookie.json
+
+# 编辑器 / 系统
+.idea/
+.vscode/
